@@ -1,0 +1,482 @@
+// Bangkok Days Portal - Prisma Schema
+// MySQL Database with full multilingual support
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+// ============================================================
+// Authentication & Users (Better Auth compatible)
+// ============================================================
+
+model User {
+  id            String    @id @default(cuid())
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?   @db.Text
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  sessions Session[]
+  accounts Account[]
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?  @db.Text
+  userId    String
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id @default(cuid())
+  accountId             String
+  providerId            String
+  userId                String
+  accessToken           String?   @db.Text
+  refreshToken          String?   @db.Text
+  idToken               String?   @db.Text
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?   @db.Text
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("account")
+}
+
+model Verification {
+  id         String    @id @default(cuid())
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime? @default(now())
+  updatedAt  DateTime? @updatedAt
+
+  @@map("verification")
+}
+
+// ============================================================
+// Admin Users & Role-Based Access
+// ============================================================
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  name         String
+  role         AdminRole @default(EDITOR)
+  isActive     Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  auditLogs AuditLog[]
+  posts     Post[]
+
+  @@map("admin_users")
+}
+
+enum AdminRole {
+  SUPER_ADMIN
+  ADMIN
+  EDITOR
+}
+
+// ============================================================
+// Places (Stores)
+// ============================================================
+
+model Place {
+  id            String      @id @default(cuid())
+  slug          String      @unique
+  categoryId    String
+  areaId        String
+  latitude      Float?
+  longitude     Float?
+  phone         String?
+  website       String?
+  businessHours Json?
+  closedDays    String?
+  priceRange    PriceRange?
+  isNight       Boolean     @default(false)
+  isFeatured    Boolean     @default(false)
+  status        PlaceStatus @default(DRAFT)
+  googlePlaceId String?     @unique
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  category     Category          @relation(fields: [categoryId], references: [id])
+  area         Area              @relation(fields: [areaId], references: [id])
+  translations PlaceTranslation[]
+  images       PlaceImage[]
+  tags         PlaceTag[]
+  subscription PlaceSubscription?
+
+  @@index([categoryId])
+  @@index([areaId])
+  @@index([status])
+  @@index([isFeatured])
+  @@index([isNight])
+  @@map("places")
+}
+
+model PlaceTranslation {
+  id          String @id @default(cuid())
+  placeId     String
+  locale      String @db.VarChar(5)
+  name        String
+  description String @db.Text
+  address     String
+
+  place Place @relation(fields: [placeId], references: [id], onDelete: Cascade)
+
+  @@unique([placeId, locale])
+  @@index([locale])
+  @@fulltext([name, description])
+  @@map("place_translations")
+}
+
+model PlaceImage {
+  id        String  @id @default(cuid())
+  placeId   String
+  url       String  @db.Text
+  sortOrder Int     @default(0)
+  isCover   Boolean @default(false)
+  createdAt DateTime @default(now())
+
+  place Place @relation(fields: [placeId], references: [id], onDelete: Cascade)
+
+  @@index([placeId])
+  @@map("place_images")
+}
+
+enum PlaceStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum PriceRange {
+  BUDGET
+  MODERATE
+  EXPENSIVE
+  LUXURY
+}
+
+// ============================================================
+// Categories
+// ============================================================
+
+model Category {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  icon      String?  @db.VarChar(50)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  translations CategoryTranslation[]
+  places       Place[]
+
+  @@map("categories")
+}
+
+model CategoryTranslation {
+  id         String @id @default(cuid())
+  categoryId String
+  locale     String @db.VarChar(5)
+  name       String
+
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@unique([categoryId, locale])
+  @@map("category_translations")
+}
+
+// ============================================================
+// Areas
+// ============================================================
+
+model Area {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  parentId  String?
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  parent       Area?              @relation("AreaHierarchy", fields: [parentId], references: [id])
+  children     Area[]             @relation("AreaHierarchy")
+  translations AreaTranslation[]
+  places       Place[]
+
+  @@index([parentId])
+  @@map("areas")
+}
+
+model AreaTranslation {
+  id     String @id @default(cuid())
+  areaId String
+  locale String @db.VarChar(5)
+  name   String
+
+  area Area @relation(fields: [areaId], references: [id], onDelete: Cascade)
+
+  @@unique([areaId, locale])
+  @@map("area_translations")
+}
+
+// ============================================================
+// Tags
+// ============================================================
+
+model Tag {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  translations TagTranslation[]
+  places       PlaceTag[]
+
+  @@map("tags")
+}
+
+model TagTranslation {
+  id     String @id @default(cuid())
+  tagId  String
+  locale String @db.VarChar(5)
+  name   String
+
+  tag Tag @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@unique([tagId, locale])
+  @@map("tag_translations")
+}
+
+model PlaceTag {
+  placeId String
+  tagId   String
+
+  place Place @relation(fields: [placeId], references: [id], onDelete: Cascade)
+  tag   Tag   @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([placeId, tagId])
+  @@map("place_tags")
+}
+
+// ============================================================
+// Subscription Plans & Contracts
+// ============================================================
+
+model SubscriptionPlan {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  slug        String   @unique
+  price       Int      @default(0)
+  currency    String   @default("THB")
+  priority    Int      @default(0)
+  description String?  @db.Text
+  features    Json?
+  stripePriceId String? @unique
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  subscriptions PlaceSubscription[]
+
+  @@map("subscription_plans")
+}
+
+model PlaceSubscription {
+  id               String             @id @default(cuid())
+  placeId          String             @unique
+  planId           String
+  status           SubscriptionStatus @default(ACTIVE)
+  stripeCustomerId String?
+  stripeSubId      String?            @unique
+  startedAt        DateTime           @default(now())
+  currentPeriodEnd DateTime?
+  canceledAt       DateTime?
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+
+  place    Place            @relation(fields: [placeId], references: [id], onDelete: Cascade)
+  plan     SubscriptionPlan @relation(fields: [planId], references: [id])
+  payments Payment[]
+
+  @@index([planId])
+  @@index([status])
+  @@map("place_subscriptions")
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  PAST_DUE
+  CANCELED
+  TRIALING
+}
+
+// ============================================================
+// Payment History
+// ============================================================
+
+model Payment {
+  id             String        @id @default(cuid())
+  subscriptionId String
+  amount         Int
+  currency       String        @default("THB")
+  status         PaymentStatus @default(PENDING)
+  stripePaymentId String?      @unique
+  paidAt         DateTime?
+  createdAt      DateTime      @default(now())
+
+  subscription PlaceSubscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+
+  @@index([subscriptionId])
+  @@index([status])
+  @@map("payments")
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+  REFUNDED
+}
+
+// ============================================================
+// Posts (News / Guides / SEO Pages)
+// ============================================================
+
+model Post {
+  id          String     @id @default(cuid())
+  slug        String     @unique
+  type        PostType   @default(NEWS)
+  coverImage  String?    @db.Text
+  isPublished Boolean    @default(false)
+  publishedAt DateTime?
+  authorId    String?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  author       AdminUser?        @relation(fields: [authorId], references: [id])
+  translations PostTranslation[]
+
+  @@index([type])
+  @@index([isPublished])
+  @@map("posts")
+}
+
+model PostTranslation {
+  id      String @id @default(cuid())
+  postId  String
+  locale  String @db.VarChar(5)
+  title   String
+  content String @db.LongText
+  excerpt String? @db.Text
+
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@unique([postId, locale])
+  @@fulltext([title, content])
+  @@map("post_translations")
+}
+
+enum PostType {
+  NEWS
+  GUIDE
+  SEO_PAGE
+}
+
+// ============================================================
+// Inquiries
+// ============================================================
+
+model Inquiry {
+  id        String        @id @default(cuid())
+  type      InquiryType   @default(GENERAL)
+  name      String
+  email     String
+  phone     String?
+  message   String        @db.Text
+  status    InquiryStatus @default(NEW)
+  notes     String?       @db.Text
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([status])
+  @@index([type])
+  @@map("inquiries")
+}
+
+enum InquiryType {
+  GENERAL
+  LISTING_REQUEST
+  ADVERTISING
+  BUG_REPORT
+}
+
+enum InquiryStatus {
+  NEW
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+// ============================================================
+// Media (Centralized Image Management)
+// ============================================================
+
+model Media {
+  id        String   @id @default(cuid())
+  url       String   @db.Text
+  filename  String
+  mimeType  String
+  size      Int
+  alt       String?
+  createdAt DateTime @default(now())
+
+  @@map("media")
+}
+
+// ============================================================
+// Audit Log
+// ============================================================
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  adminId   String
+  action    String
+  entity    String
+  entityId  String?
+  details   Json?
+  ipAddress String?
+  createdAt DateTime @default(now())
+
+  admin AdminUser @relation(fields: [adminId], references: [id])
+
+  @@index([adminId])
+  @@index([entity, entityId])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
