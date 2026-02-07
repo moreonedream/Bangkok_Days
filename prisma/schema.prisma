@@ -1,12 +1,12 @@
 // Bangkok Days Portal - Prisma Schema
-// MySQL Database with full multilingual support
+// PostgreSQL Database with full multilingual support
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "mysql"
+  provider = "postgresql"
 }
 
 // ============================================================
@@ -151,7 +151,6 @@ model PlaceTranslation {
 
   @@unique([placeId, locale])
   @@index([locale])
-  @@fulltext([name, description])
   @@map("place_translations")
 }
 
@@ -392,13 +391,12 @@ model PostTranslation {
   postId  String
   locale  String @db.VarChar(5)
   title   String
-  content String @db.LongText
+  content String @db.Text
   excerpt String? @db.Text
 
   post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
 
   @@unique([postId, locale])
-  @@fulltext([title, content])
   @@map("post_translations")
 }
 

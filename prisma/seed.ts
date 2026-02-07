@@ -1,8 +1,16 @@
 import { PrismaClient } from "@prisma/client";
+import { PrismaPg } from "@prisma/adapter-pg";
 import { hash } from "bcryptjs";
 import slugify from "slugify";
 
-const prisma = new PrismaClient();
+const connectionString = process.env.DATABASE_URL;
+if (!connectionString) {
+  throw new Error("DATABASE_URL is required to run the seed");
+}
+
+const prisma = new PrismaClient({
+  adapter: new PrismaPg({ connectionString }),
+});
 
 async function main() {
   console.log("🌱 Seeding database...");
@@ -166,27 +174,22 @@ async function main() {
       slug: "free",
       price: 0,
       currency: "THB",
-      billingPeriod: "MONTHLY" as const,
       features: ["Basic listing", "1 photo", "Contact info"],
-      maxImages: 1,
-      sortOrder: 0,
+      priority: 0,
     },
     {
       name: "Standard",
       slug: "standard",
       price: 990,
       currency: "THB",
-      billingPeriod: "MONTHLY" as const,
       features: ["Enhanced listing", "5 photos", "Priority search", "Google Map embed"],
-      maxImages: 5,
-      sortOrder: 1,
+      priority: 1,
     },
     {
       name: "Premium",
       slug: "premium",
       price: 2490,
       currency: "THB",
-      billingPeriod: "MONTHLY" as const,
       features: [
         "Featured listing",
         "10 photos",
@@ -195,17 +198,49 @@ async function main() {
         "Custom banner",
         "Analytics dashboard",
       ],
-      maxImages: 10,
-      isFeatured: true,
-      sortOrder: 2,
+      priority: 2,
     },
   ];
 
   for (const plan of planData) {
+    const {
+      name,
+      slug,
+      price,
+      currency,
+      features,
+      priority,
+      description,
+      stripePriceId,
+      isActive,
+    } = plan as {
+      name: string;
+      slug: string;
+      price: number;
+      currency: string;
+      features: string[];
+      priority?: number;
+      description?: string | null;
+      stripePriceId?: string | null;
+      isActive?: boolean;
+    };
+
+    const planData = {
+      name,
+      slug,
+      price,
+      currency,
+      features,
+      priority,
+      description,
+      stripePriceId,
+      isActive,
+    };
+
     await prisma.subscriptionPlan.upsert({
-      where: { slug: plan.slug },
-      update: plan,
-      create: plan,
+      where: { slug },
+      update: planData,
+      create: planData,
     });
   }
   console.log(`  ✅ ${planData.length} subscription plans`);
