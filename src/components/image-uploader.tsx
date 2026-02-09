@@ -80,6 +80,7 @@ export function ImageUploader({
               sizes="(max-width: 768px) 50vw, 25vw"
             />
             <button
+              type="button"
               onClick={() => removeImage(index)}
               className="absolute top-1 right-1 bg-red-500 text-white rounded-full p-1 hover:bg-red-600"
             >
@@ -90,6 +91,7 @@ export function ImageUploader({
 
         {images.length < effectiveMax && (
           <button
+            type="button"
             onClick={() => inputRef.current?.click()}
             disabled={uploading}
             className="aspect-square rounded-lg border-2 border-dashed border-gray-300 flex flex-col items-center justify-center gap-2 hover:border-primary hover:bg-primary/5 transition-colors cursor-pointer disabled:opacity-50"

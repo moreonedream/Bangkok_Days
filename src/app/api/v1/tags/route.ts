@@ -34,7 +34,26 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json();
-    const parsed = createTagSchema.safeParse(body);
+
+    // Normalize translations: accept both array [{locale,name}] and object {en,ja,th} formats
+    let normalizedBody = { ...body };
+    if (Array.isArray(body.translations)) {
+      const transObj: Record<string, string> = {};
+      for (const t of body.translations) {
+        if (t.locale && t.name) transObj[t.locale] = t.name;
+      }
+      normalizedBody.translations = transObj;
+    }
+
+    // Auto-generate slug from English name if not provided
+    if (!normalizedBody.slug && normalizedBody.translations?.en) {
+      normalizedBody.slug = normalizedBody.translations.en
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+    }
+
+    const parsed = createTagSchema.safeParse(normalizedBody);
 
     if (!parsed.success) {
       return NextResponse.json(
@@ -51,7 +70,7 @@ export async function POST(request: NextRequest) {
         translations: {
           create: Object.entries(translations).map(([locale, name]) => ({
             locale,
-            name,
+            name: name as string,
           })),
         },
       },

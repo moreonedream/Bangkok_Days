@@ -17,7 +17,18 @@ export async function PUT(
 
     const { id } = await params;
     const body = await request.json();
-    const parsed = updateAreaSchema.safeParse(body);
+
+    // Normalize translations: accept both array [{locale,name}] and object {en,ja,th} formats
+    let normalizedBody = { ...body };
+    if (Array.isArray(body.translations)) {
+      const transObj: Record<string, string> = {};
+      for (const t of body.translations) {
+        if (t.locale && t.name) transObj[t.locale] = t.name;
+      }
+      normalizedBody.translations = transObj;
+    }
+
+    const parsed = updateAreaSchema.safeParse(normalizedBody);
 
     if (!parsed.success) {
       return NextResponse.json(
@@ -36,8 +47,8 @@ export async function PUT(
           ? {
               upsert: Object.entries(translations).map(([locale, name]) => ({
                 where: { areaId_locale: { areaId: id, locale } },
-                create: { locale, name },
-                update: { name },
+                create: { locale, name: name as string },
+                update: { name: name as string },
               })),
             }
           : undefined,

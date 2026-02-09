@@ -124,7 +124,41 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json();
-    const parsed = createPlaceSchema.safeParse(body);
+
+    // Normalize field name aliases from frontend
+    const normalizedBody = { ...body };
+    if (body.lat !== undefined && body.latitude === undefined) {
+      normalizedBody.latitude = Number(body.lat);
+      delete normalizedBody.lat;
+    }
+    if (body.lng !== undefined && body.longitude === undefined) {
+      normalizedBody.longitude = Number(body.lng);
+      delete normalizedBody.lng;
+    }
+
+    // Auto-generate slug from English translation name if not provided
+    if (!normalizedBody.slug && normalizedBody.translations?.en?.name) {
+      normalizedBody.slug = normalizedBody.translations.en.name
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+    }
+
+    // Make description and address optional by providing defaults
+    if (normalizedBody.translations) {
+      for (const locale of ["en", "ja", "th"]) {
+        if (normalizedBody.translations[locale]) {
+          if (!normalizedBody.translations[locale].description) {
+            normalizedBody.translations[locale].description = normalizedBody.translations[locale].name;
+          }
+          if (!normalizedBody.translations[locale].address) {
+            normalizedBody.translations[locale].address = "";
+          }
+        }
+      }
+    }
+
+    const parsed = createPlaceSchema.safeParse(normalizedBody);
 
     if (!parsed.success) {
       return NextResponse.json(

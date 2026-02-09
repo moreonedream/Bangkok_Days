@@ -14,8 +14,13 @@ export async function GET(
     const { searchParams } = new URL(request.url);
     const locale = searchParams.get("locale") || "en";
 
-    const place = await prisma.place.findUnique({
-      where: { slug, status: "PUBLISHED" },
+    const admin = await getAdminSession();
+    const isAdmin = requireRole(admin, "SUPER_ADMIN", "ADMIN", "EDITOR");
+
+    const place = await prisma.place.findFirst({
+      where: isAdmin
+        ? { OR: [{ slug }, { id: slug }] }
+        : { slug, status: "PUBLISHED" },
       include: {
         translations: { where: { locale } },
         images: { orderBy: { sortOrder: "asc" } },
@@ -61,7 +66,33 @@ export async function PUT(
 
     const { slug } = await params;
     const body = await request.json();
-    const parsed = updatePlaceSchema.safeParse(body);
+
+    // Normalize field name aliases from frontend
+    const normalizedBody = { ...body };
+    if (body.lat !== undefined && body.latitude === undefined) {
+      normalizedBody.latitude = Number(body.lat);
+      delete normalizedBody.lat;
+    }
+    if (body.lng !== undefined && body.longitude === undefined) {
+      normalizedBody.longitude = Number(body.lng);
+      delete normalizedBody.lng;
+    }
+
+    // Make description and address default to empty if missing
+    if (normalizedBody.translations) {
+      for (const locale of ["en", "ja", "th"]) {
+        if (normalizedBody.translations[locale]) {
+          if (!normalizedBody.translations[locale].description) {
+            normalizedBody.translations[locale].description = normalizedBody.translations[locale].name || "";
+          }
+          if (!normalizedBody.translations[locale].address) {
+            normalizedBody.translations[locale].address = "";
+          }
+        }
+      }
+    }
+
+    const parsed = updatePlaceSchema.safeParse(normalizedBody);
 
     if (!parsed.success) {
       return NextResponse.json(

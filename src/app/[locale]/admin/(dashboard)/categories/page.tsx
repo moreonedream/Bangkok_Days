@@ -79,9 +79,14 @@ export default function AdminCategoriesPage() {
     setSaving(true);
     try {
       const translated = await autoTranslate(name.trim(), locale);
+      const slug = (translated.en || name.trim())
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
       const body = {
+        slug: editing ? undefined : slug,
         icon: icon || null,
-        translations: Object.entries(translated).map(([loc, n]) => ({ locale: loc, name: n, description: "" })),
+        translations: translated,
       };
       const url = editing ? `/api/v1/categories/${editing.id}` : "/api/v1/categories";
       const res = await fetch(url, { method: editing ? "PUT" : "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -127,17 +132,17 @@ export default function AdminCategoriesPage() {
             <DialogHeader>
               <DialogTitle className="text-[var(--admin-text)]">{editing ? t("editCategory") : t("newCategory")}</DialogTitle>
             </DialogHeader>
-            <div className="space-y-4">
-              <div>
+            <div className="space-y-5 pt-2">
+              <div className="space-y-2">
                 <Label className="text-[var(--admin-text-secondary)]">{t("iconLabel")}</Label>
-                <Input value={icon} onChange={(e) => setIcon(e.target.value)} placeholder={t("iconPlaceholder")} className="border-[var(--admin-border)] bg-[var(--admin-bg)] text-[var(--admin-text)] rounded-xl" />
+                <Input value={icon} onChange={(e) => setIcon(e.target.value)} placeholder={t("iconPlaceholder")} className="border-[var(--admin-border)] bg-[var(--admin-bg)] text-[var(--admin-text)] rounded-xl h-11" />
               </div>
-              <div>
-                <Label className="text-[var(--admin-text-secondary)]">{t("nameEn")} *</Label>
-                <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Name" className="border-[var(--admin-border)] bg-[var(--admin-bg)] text-[var(--admin-text)] rounded-xl" />
-                <p className="text-xs text-[var(--admin-text-dim)] mt-1">Auto-translated to all languages on save</p>
+              <div className="space-y-2">
+                <Label className="text-[var(--admin-text-secondary)]">{t("nameEn")} <span className="text-red-500">*</span></Label>
+                <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Name" className="border-[var(--admin-border)] bg-[var(--admin-bg)] text-[var(--admin-text)] rounded-xl h-11" />
+                <p className="text-xs text-[var(--admin-text-dim)]">Auto-translated to all languages on save</p>
               </div>
-              <Button onClick={handleSave} disabled={saving} className="w-full bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-lg shadow-blue-500/20">
+              <Button onClick={handleSave} disabled={saving} className="w-full bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-lg shadow-blue-500/20 h-11">
                 {saving ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" />Saving...</> : (editing ? tCommon("update") : tCommon("create"))}
               </Button>
             </div>

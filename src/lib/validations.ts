@@ -40,18 +40,18 @@ export const createPlaceSchema = z.object({
   translations: z.object({
     en: z.object({
       name: z.string().min(1),
-      description: z.string().min(1),
-      address: z.string().min(1),
+      description: z.string().default(""),
+      address: z.string().default(""),
     }),
     ja: z.object({
       name: z.string().min(1),
-      description: z.string().min(1),
-      address: z.string().min(1),
+      description: z.string().default(""),
+      address: z.string().default(""),
     }),
     th: z.object({
       name: z.string().min(1),
-      description: z.string().min(1),
-      address: z.string().min(1),
+      description: z.string().default(""),
+      address: z.string().default(""),
     }),
   }),
   tagIds: z.array(z.string()).optional(),
