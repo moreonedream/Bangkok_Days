@@ -35,6 +35,14 @@
     "panelTitle": "แผงควบคุม",
     "welcomeMessage": "ยินดีต้อนรับสู่แผงควบคุม Bangkok Days",
 
+    "header": {
+      "adminPortal": "พอร์ทัลผู้ดูแลระบบ",
+      "switchToLightMode": "เปลี่ยนเป็นโหมดสว่าง",
+      "switchToDarkMode": "เปลี่ยนเป็นโหมดมืด",
+      "language": "ภาษา",
+      "settings": "การตั้งค่า"
+    },
+
     "sidebar": {
       "dashboard": "แดชบอร์ด",
       "stores": "ร้านค้า",
@@ -63,6 +71,20 @@
 
     "dashboard": {
       "title": "แดชบอร์ด",
+      "welcomeBack": "ยินดีต้อนรับกลับ!",
+      "overview": "ภาพรวม",
+      "recentActivity": "กิจกรรมล่าสุด",
+      "noRecentActivity": "ไม่มีกิจกรรมล่าสุด",
+      "published": "เผยแพร่แล้ว",
+      "draft": "แบบร่าง",
+      "categories": "หมวดหมู่",
+      "areas": "พื้นที่",
+      "addStore": "เพิ่มร้านค้า",
+      "newPost": "โพสต์ใหม่",
+      "summaryTotalRevenue": "รายได้ทั้งหมด",
+      "summaryActivePlans": "แผนที่ใช้งาน",
+      "summaryContentPieces": "เนื้อหา",
+      "summaryPendingItems": "รอดำเนินการ",
       "totalStores": "ร้านค้าทั้งหมด",
       "publishedDraft": "เผยแพร่ {published}, แบบร่าง {draft}",
       "featuredStores": "ร้านค้าแนะนำ",
@@ -267,6 +289,7 @@
 
     "table": {
       "icon": "ไอคอน",
+      "name": "ชื่อ",
       "nameEn": "ชื่อ (EN)",
       "nameJa": "ชื่อ (JA)",
       "nameTh": "ชื่อ (TH)",

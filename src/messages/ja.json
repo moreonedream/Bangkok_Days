@@ -35,6 +35,14 @@
     "panelTitle": "管理パネル",
     "welcomeMessage": "バンコクデイズ管理パネルへようこそ",
 
+    "header": {
+      "adminPortal": "管理ポータル",
+      "switchToLightMode": "ライトモードに切り替え",
+      "switchToDarkMode": "ダークモードに切り替え",
+      "language": "言語",
+      "settings": "設定"
+    },
+
     "sidebar": {
       "dashboard": "ダッシュボード",
       "stores": "店舗",
@@ -63,6 +71,20 @@
 
     "dashboard": {
       "title": "ダッシュボード",
+      "welcomeBack": "おかえりなさい！",
+      "overview": "概要",
+      "recentActivity": "最近のアクティビティ",
+      "noRecentActivity": "最近のアクティビティはありません",
+      "published": "公開済み",
+      "draft": "下書き",
+      "categories": "カテゴリー",
+      "areas": "エリア",
+      "addStore": "店舗を追加",
+      "newPost": "新規投稿",
+      "summaryTotalRevenue": "総収益",
+      "summaryActivePlans": "有効プラン",
+      "summaryContentPieces": "コンテンツ数",
+      "summaryPendingItems": "保留中",
       "totalStores": "店舗数",
       "publishedDraft": "公開 {published}、下書き {draft}",
       "featuredStores": "おすすめ店舗",
@@ -267,6 +289,7 @@
 
     "table": {
       "icon": "アイコン",
+      "name": "名前",
       "nameEn": "名前 (EN)",
       "nameJa": "名前 (JA)",
       "nameTh": "名前 (TH)",

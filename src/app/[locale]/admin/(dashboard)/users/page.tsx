@@ -9,6 +9,7 @@ import { Users } from "lucide-react";
 
 export default async function AdminUsersPage() {
   const t = await getTranslations("Admin.users");
+  const tc = await getTranslations("Common");
 
   let users: Array<{
     id: string;
@@ -29,17 +30,17 @@ export default async function AdminUsersPage() {
   }
 
   const roleColors: Record<string, string> = {
-    SUPER_ADMIN: "bg-purple-100 text-purple-800 border-purple-200",
+    SUPER_ADMIN: "bg-cyan-100 text-cyan-800 border-cyan-200",
     ADMIN: "bg-blue-100 text-blue-800 border-blue-200",
     EDITOR: "bg-green-100 text-green-800 border-green-200",
   };
 
   return (
-    <div>
-      <div className="flex items-center justify-between mb-6">
+    <div className="space-y-6 animate-admin-fade-in">
+      <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
-            <div className="p-2 rounded-lg bg-rose-50">
+            <div className="p-2.5 rounded-xl bg-rose-50 shadow-lg shadow-rose-500/10">
               <Users className="w-6 h-6 text-rose-600" />
             </div>
             {t("title")}
@@ -48,7 +49,7 @@ export default async function AdminUsersPage() {
         </div>
       </div>
 
-      <Card className="border-gray-200 shadow-sm bg-white">
+      <Card className="border-gray-200 shadow-sm bg-white rounded-2xl overflow-hidden">
         <CardContent className="p-0">
           <Table>
             <TableHeader>
@@ -69,7 +70,7 @@ export default async function AdminUsersPage() {
                   <TableCell><Badge className={roleColors[user.role] || ""}>{user.role}</Badge></TableCell>
                   <TableCell>
                     <Badge className={user.isActive ? "bg-green-100 text-green-800 border-green-200" : "bg-red-100 text-red-800 border-red-200"}>
-                      {user.isActive ? t("active") : t("inactive")}
+                      {user.isActive ? tc("active") : tc("inactive")}
                     </Badge>
                   </TableCell>
                   <TableCell className="text-sm text-gray-500">

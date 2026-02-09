@@ -36,26 +36,26 @@ export default async function AdminPostsPage() {
   }
 
   return (
-    <div>
-      <div className="flex items-center justify-between mb-6">
+    <div className="space-y-6 animate-admin-fade-in">
+      <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
-            <div className="p-2 rounded-lg bg-purple-50">
-              <FileText className="w-6 h-6 text-purple-600" />
+            <div className="p-2.5 rounded-xl bg-teal-50 shadow-lg shadow-teal-500/10">
+              <FileText className="w-6 h-6 text-teal-600" />
             </div>
             {t("title")}
           </h1>
           <p className="text-gray-500 mt-1">{t("totalCount", { count: posts.length })}</p>
         </div>
         <Link href="/admin/posts/new">
-          <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+          <Button className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-500/20 hover:shadow-blue-500/30 hover:scale-[1.02] active:scale-[0.98] transition-all">
             <Plus className="w-4 h-4 mr-2" />
             {t("newPost")}
           </Button>
         </Link>
       </div>
 
-      <Card className="border-gray-200 shadow-sm bg-white">
+      <Card className="border-gray-200 shadow-sm bg-white rounded-2xl overflow-hidden">
         <CardContent className="p-0">
           <Table>
             <TableHeader>

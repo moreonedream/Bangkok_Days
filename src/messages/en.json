@@ -35,6 +35,14 @@
     "panelTitle": "Admin Panel",
     "welcomeMessage": "Welcome to Bangkok Days Admin Panel",
 
+    "header": {
+      "adminPortal": "Admin Portal",
+      "switchToLightMode": "Switch to Light Mode",
+      "switchToDarkMode": "Switch to Dark Mode",
+      "language": "Language",
+      "settings": "Settings"
+    },
+
     "sidebar": {
       "dashboard": "Dashboard",
       "stores": "Stores",
@@ -63,6 +71,20 @@
 
     "dashboard": {
       "title": "Dashboard",
+      "welcomeBack": "Welcome back!",
+      "overview": "Overview",
+      "recentActivity": "Recent Activity",
+      "noRecentActivity": "No recent activity",
+      "published": "Published",
+      "draft": "Draft",
+      "categories": "Categories",
+      "areas": "Areas",
+      "addStore": "Add Store",
+      "newPost": "New Post",
+      "summaryTotalRevenue": "Total Revenue",
+      "summaryActivePlans": "Active Plans",
+      "summaryContentPieces": "Content Pieces",
+      "summaryPendingItems": "Pending Items",
       "totalStores": "Total Stores",
       "publishedDraft": "{published} published, {draft} draft",
       "featuredStores": "Featured Stores",
@@ -267,6 +289,7 @@
 
     "table": {
       "icon": "Icon",
+      "name": "Name",
       "nameEn": "Name (EN)",
       "nameJa": "Name (JA)",
       "nameTh": "Name (TH)",

@@ -124,3 +124,517 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* ===== Admin Dark Theme ===== */
+.admin-dark {
+  --background: oklch(0.13 0.015 175);
+  --foreground: oklch(0.95 0 0);
+  --card: oklch(0.17 0.015 175);
+  --card-foreground: oklch(0.95 0 0);
+  --popover: oklch(0.17 0.015 175);
+  --popover-foreground: oklch(0.95 0 0);
+  --primary: oklch(0.65 0.17 170);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.22 0.015 175);
+  --secondary-foreground: oklch(0.9 0 0);
+  --muted: oklch(0.22 0.015 175);
+  --muted-foreground: oklch(0.6 0 0);
+  --accent: oklch(0.22 0.02 175);
+  --accent-foreground: oklch(0.95 0 0);
+  --destructive: oklch(0.65 0.22 25);
+  --border: oklch(0.25 0.015 175);
+  --input: oklch(0.22 0.015 175);
+  --ring: oklch(0.65 0.17 170);
+  color-scheme: dark;
+
+  /* Admin UI tokens – dark */
+  --admin-bg: oklch(0.13 0.015 175);
+  --admin-header-bg: oklch(0.11 0.015 175);
+  --admin-nav-bg: oklch(0.13 0.015 175 / 80%);
+  --admin-dropdown-bg: oklch(0.18 0.02 175);
+  --admin-border: oklch(1 0 0 / 6%);
+  --admin-border-hover: oklch(1 0 0 / 15%);
+  --admin-hover-bg: oklch(1 0 0 / 6%);
+  --admin-text: oklch(0.95 0 0);
+  --admin-text-secondary: oklch(0.8 0 0);
+  --admin-text-dim: oklch(0.55 0 0);
+  --admin-text-muted: oklch(0.45 0 0);
+}
+
+/* ===== Admin Light Theme ===== */
+.admin-light {
+  --background: oklch(0.985 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.55 0.17 170);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.96 0.005 175);
+  --secondary-foreground: oklch(0.2 0 0);
+  --muted: oklch(0.96 0.005 175);
+  --muted-foreground: oklch(0.45 0 0);
+  --accent: oklch(0.96 0.01 175);
+  --accent-foreground: oklch(0.15 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.91 0.005 175);
+  --input: oklch(0.91 0.005 175);
+  --ring: oklch(0.55 0.17 170);
+  color-scheme: light;
+
+  /* Admin UI tokens – light */
+  --admin-bg: oklch(0.97 0.005 175);
+  --admin-header-bg: oklch(1 0 0);
+  --admin-nav-bg: oklch(0.99 0.003 175);
+  --admin-dropdown-bg: oklch(1 0 0);
+  --admin-border: oklch(0 0 0 / 8%);
+  --admin-border-hover: oklch(0 0 0 / 15%);
+  --admin-hover-bg: oklch(0 0 0 / 4%);
+  --admin-text: oklch(0.15 0 0);
+  --admin-text-secondary: oklch(0.35 0 0);
+  --admin-text-dim: oklch(0.5 0 0);
+  --admin-text-muted: oklch(0.6 0 0);
+}
+
+/* Show ambient glows only in dark mode */
+.admin-light .admin-dark-only { display: none; }
+.admin-dark .admin-dark-only { display: block; }
+
+/* Light-mode specific overrides: undo the admin-dark class CSS overrides */
+.admin-light .text-gray-900 { color: rgb(17 24 39); }
+.admin-light .text-gray-800 { color: rgb(31 41 55); }
+.admin-light .text-gray-700 { color: rgb(55 65 81); }
+.admin-light .text-gray-600 { color: rgb(75 85 99); }
+.admin-light .text-gray-500 { color: rgb(107 114 128); }
+.admin-light .text-gray-400 { color: rgb(156 163 175); }
+.admin-light .bg-white { background-color: rgb(255 255 255); }
+.admin-light .bg-gray-50 { background-color: rgb(249 250 251); }
+.admin-light .border-gray-200 { border-color: rgb(229 231 235); }
+.admin-light .border-gray-300 { border-color: rgb(209 213 219); }
+.admin-light .hover\:bg-gray-50:hover { background-color: rgb(249 250 251); }
+.admin-light .shadow-sm { box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+
+/* Dialog / modal overrides – light mode */
+.admin-light [data-slot="dialog-content"] {
+  background-color: rgb(255 255 255) !important;
+  border-color: rgb(229 231 235) !important;
+}
+.admin-light [data-slot="dialog-close"] {
+  color: rgb(107 114 128);
+}
+.admin-light [data-slot="dialog-close"]:hover {
+  color: rgb(17 24 39);
+}
+.admin-light .bg-blue-50 { background-color: rgb(239 246 255); }
+.admin-light .bg-indigo-50 { background-color: rgb(240 253 250); }
+.admin-light .bg-teal-50 { background-color: rgb(240 253 250); }
+.admin-light .bg-violet-50 { background-color: rgb(236 254 255); }
+.admin-light .bg-emerald-50 { background-color: rgb(236 253 245); }
+.admin-light .bg-purple-50 { background-color: rgb(236 254 255); }
+.admin-light .bg-orange-50 { background-color: rgb(255 247 237); }
+.admin-light .bg-rose-50 { background-color: rgb(255 241 242); }
+.admin-light .bg-amber-50 { background-color: rgb(255 251 235); }
+.admin-light .text-blue-600 { color: rgb(37 99 235); }
+.admin-light .text-indigo-600 { color: rgb(13 148 136); }
+.admin-light .text-teal-600 { color: rgb(13 148 136); }
+.admin-light .text-violet-600 { color: rgb(6 182 212); }
+.admin-light .text-emerald-600 { color: rgb(5 150 105); }
+.admin-light .text-purple-600 { color: rgb(8 145 178); }
+.admin-light .text-orange-600 { color: rgb(234 88 12); }
+.admin-light .text-rose-600 { color: rgb(225 29 72); }
+.admin-light .bg-green-100 { background-color: rgb(220 252 231); }
+.admin-light .text-green-800 { color: rgb(22 101 52); }
+.admin-light .border-green-200 { border-color: rgb(187 247 208); }
+.admin-light .bg-yellow-100 { background-color: rgb(254 249 195); }
+.admin-light .text-yellow-800 { color: rgb(133 77 14); }
+.admin-light .bg-red-100 { background-color: rgb(254 226 226); }
+.admin-light .text-red-800 { color: rgb(153 27 27); }
+.admin-light .bg-blue-100 { background-color: rgb(219 234 254); }
+.admin-light .text-blue-800 { color: rgb(30 64 175); }
+.admin-light .bg-purple-100 { background-color: rgb(207 250 254); }
+.admin-light .text-purple-800 { color: rgb(21 94 117); }
+.admin-light .bg-cyan-100 { background-color: rgb(207 250 254); }
+.admin-light .text-cyan-800 { color: rgb(21 94 117); }
+.admin-light .border-cyan-200 { border-color: rgb(165 243 252); }
+.admin-light .bg-blue-600 {
+  background: rgb(37 99 235);
+  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.3);
+}
+.admin-light .hover\:bg-blue-700:hover { background: rgb(29 78 216); }
+.admin-light tr { border-color: rgb(229 231 235); }
+.admin-light input:focus, .admin-light textarea:focus, .admin-light select:focus {
+  border-color: rgb(20 184 166);
+  box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.15);
+}
+.admin-light h1 { animation: admin-fade-in 0.4s ease-out; }
+.admin-light tbody tr { animation: admin-fade-in 0.3s ease-out both; }
+.admin-light tbody tr:nth-child(1) { animation-delay: 0.03s; }
+.admin-light tbody tr:nth-child(2) { animation-delay: 0.06s; }
+.admin-light tbody tr:nth-child(3) { animation-delay: 0.09s; }
+.admin-light tbody tr:nth-child(4) { animation-delay: 0.12s; }
+.admin-light tbody tr:nth-child(5) { animation-delay: 0.15s; }
+.admin-light ::-webkit-scrollbar { width: 8px; height: 8px; }
+.admin-light ::-webkit-scrollbar-track { background: oklch(0.97 0.003 175); }
+.admin-light ::-webkit-scrollbar-thumb { background: oklch(0.82 0 0); border-radius: 4px; }
+.admin-light ::-webkit-scrollbar-thumb:hover { background: oklch(0.72 0 0); }
+
+/* ===== Admin Animations ===== */
+@keyframes admin-fade-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes admin-slide-in-left {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes admin-slide-in-right {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes admin-scale-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes admin-count-up {
+  from { opacity: 0; transform: translateY(8px); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes admin-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes admin-pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(20, 184, 166, 0.15); }
+  50% { box-shadow: 0 0 40px rgba(20, 184, 166, 0.3); }
+}
+@keyframes admin-gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes admin-border-glow {
+  0%, 100% { border-color: rgba(20, 184, 166, 0.2); }
+  50% { border-color: rgba(20, 184, 166, 0.5); }
+}
+@keyframes admin-sparkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.animate-admin-fade-in {
+  animation: admin-fade-in 0.5s ease-out forwards;
+  opacity: 0;
+}
+.animate-admin-slide-left {
+  animation: admin-slide-in-left 0.5s ease-out forwards;
+  opacity: 0;
+}
+.animate-admin-slide-right {
+  animation: admin-slide-in-right 0.5s ease-out forwards;
+  opacity: 0;
+}
+.animate-admin-scale-in {
+  animation: admin-scale-in 0.4s ease-out forwards;
+  opacity: 0;
+}
+.animate-admin-count-up {
+  animation: admin-count-up 0.6s ease-out forwards;
+  opacity: 0;
+}
+.animate-admin-shimmer {
+  background: linear-gradient(90deg, transparent 33%, rgba(255,255,255,0.05) 50%, transparent 67%);
+  background-size: 200% 100%;
+  animation: admin-shimmer 2s infinite;
+}
+.animate-admin-pulse-glow {
+  animation: admin-pulse-glow 3s ease-in-out infinite;
+}
+.animate-admin-gradient-shift {
+  background-size: 200% 200%;
+  animation: admin-gradient-shift 6s ease infinite;
+}
+
+/* Staggered children */
+.admin-stagger > * { opacity: 0; animation: admin-fade-in 0.5s ease-out forwards; }
+.admin-stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.admin-stagger > *:nth-child(2) { animation-delay: 0.1s; }
+.admin-stagger > *:nth-child(3) { animation-delay: 0.15s; }
+.admin-stagger > *:nth-child(4) { animation-delay: 0.2s; }
+.admin-stagger > *:nth-child(5) { animation-delay: 0.25s; }
+.admin-stagger > *:nth-child(6) { animation-delay: 0.3s; }
+.admin-stagger > *:nth-child(7) { animation-delay: 0.35s; }
+.admin-stagger > *:nth-child(8) { animation-delay: 0.4s; }
+.admin-stagger > *:nth-child(9) { animation-delay: 0.45s; }
+
+/* Loading skeleton */
+.admin-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: oklch(0.2 0.015 175);
+  border-radius: 0.5rem;
+}
+.admin-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.04), transparent);
+  animation: admin-shimmer 1.5s infinite;
+  background-size: 200% 100%;
+}
+
+/* Glass card effect for admin */
+.admin-glass {
+  background: oklch(0.17 0.015 175 / 60%);
+  backdrop-filter: blur(12px);
+  border: 1px solid oklch(0.3 0.02 175 / 40%);
+}
+
+/* Gradient text */
+.admin-gradient-text {
+  background: linear-gradient(135deg, #34d399, #14b8a6, #22d3ee);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Smooth transitions for all admin interactive elements */
+.admin-dark button,
+.admin-dark a,
+.admin-dark [role="tab"],
+.admin-light button,
+.admin-light a,
+.admin-light [role="tab"] {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Theme transition for layout root */
+#admin-layout-root {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+#admin-layout-root * {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* ===== Admin Dark: Override light-theme utility classes in child pages ===== */
+
+/* Text colors */
+.admin-dark .text-gray-900 { color: oklch(0.93 0 0); }
+.admin-dark .text-gray-800 { color: oklch(0.85 0 0); }
+.admin-dark .text-gray-700 { color: oklch(0.75 0 0); }
+.admin-dark .text-gray-600 { color: oklch(0.65 0 0); }
+.admin-dark .text-gray-500 { color: oklch(0.55 0 0); }
+.admin-dark .text-gray-400 { color: oklch(0.50 0 0); }
+.admin-dark .text-gray-300 { color: oklch(0.45 0 0); }
+
+/* Background overrides */
+.admin-dark .bg-white { background-color: oklch(0.17 0.015 175 / 70%); }
+.admin-dark .bg-gray-50 { background-color: oklch(0.15 0.015 175); }
+.admin-dark .bg-gray-100 { background-color: oklch(0.18 0.015 175); }
+
+/* Dialog / modal overrides – must be fully opaque */
+.admin-dark [data-slot="dialog-content"] {
+  background-color: oklch(0.18 0.02 175) !important;
+  border-color: oklch(1 0 0 / 10%) !important;
+  color: oklch(0.93 0 0);
+}
+.admin-dark [data-slot="dialog-content"] [data-slot="dialog-title"] {
+  color: oklch(0.95 0 0);
+}
+.admin-dark [data-slot="dialog-content"] label {
+  color: oklch(0.7 0 0);
+}
+.admin-dark [data-slot="dialog-content"] input {
+  background-color: oklch(0.13 0.015 175);
+  border-color: oklch(1 0 0 / 8%);
+  color: oklch(0.93 0 0);
+}
+.admin-dark [data-slot="dialog-content"] input::placeholder {
+  color: oklch(0.45 0 0);
+}
+.admin-dark [data-slot="dialog-close"] {
+  color: oklch(0.6 0 0);
+}
+.admin-dark [data-slot="dialog-close"]:hover {
+  color: oklch(0.9 0 0);
+}
+
+/* Border overrides */
+.admin-dark .border-gray-200 { border-color: oklch(1 0 0 / 8%); }
+.admin-dark .border-gray-300 { border-color: oklch(1 0 0 / 12%); }
+
+/* Hover overrides */
+.admin-dark .hover\:bg-gray-50:hover { background-color: oklch(0.20 0.015 175); }
+.admin-dark .hover\:bg-blue-50:hover { background-color: oklch(0.25 0.08 250 / 30%); }
+.admin-dark .hover\:bg-red-50:hover { background-color: oklch(0.25 0.08 25 / 30%); }
+
+/* Icon background overrides – light tints to dark tints */
+.admin-dark .bg-blue-50 { background-color: oklch(0.25 0.08 250 / 25%); }
+.admin-dark .bg-indigo-50 { background-color: oklch(0.25 0.1 170 / 25%); }
+.admin-dark .bg-teal-50 { background-color: oklch(0.25 0.08 180 / 25%); }
+.admin-dark .bg-violet-50 { background-color: oklch(0.25 0.1 200 / 25%); }
+.admin-dark .bg-emerald-50 { background-color: oklch(0.25 0.08 160 / 25%); }
+.admin-dark .bg-purple-50 { background-color: oklch(0.25 0.1 195 / 25%); }
+.admin-dark .bg-orange-50 { background-color: oklch(0.25 0.08 60 / 25%); }
+.admin-dark .bg-rose-50 { background-color: oklch(0.25 0.08 15 / 25%); }
+.admin-dark .bg-amber-50 { background-color: oklch(0.25 0.08 80 / 25%); }
+
+/* Icon text colors – keep them vivid in dark */
+.admin-dark .text-blue-600 { color: oklch(0.65 0.2 250); }
+.admin-dark .text-indigo-600 { color: oklch(0.65 0.17 170); }
+.admin-dark .text-teal-600 { color: oklch(0.65 0.15 180); }
+.admin-dark .text-violet-600 { color: oklch(0.65 0.17 200); }
+.admin-dark .text-emerald-600 { color: oklch(0.65 0.15 160); }
+.admin-dark .text-purple-600 { color: oklch(0.65 0.17 195); }
+.admin-dark .text-orange-600 { color: oklch(0.70 0.18 55); }
+.admin-dark .text-rose-600 { color: oklch(0.65 0.2 15); }
+
+/* Hover text colors for actions */
+.admin-dark .hover\:text-blue-600:hover { color: oklch(0.72 0.2 250); }
+.admin-dark .hover\:text-red-600:hover { color: oklch(0.72 0.2 25); }
+
+/* Badge overrides: light status badges → dark variants */
+.admin-dark .bg-green-100 { background-color: oklch(0.30 0.1 150 / 30%); }
+.admin-dark .text-green-800 { color: oklch(0.75 0.15 150); }
+.admin-dark .border-green-200 { border-color: oklch(0.40 0.1 150 / 30%); }
+
+.admin-dark .bg-yellow-100 { background-color: oklch(0.30 0.1 85 / 30%); }
+.admin-dark .text-yellow-800 { color: oklch(0.80 0.15 85); }
+.admin-dark .border-yellow-200 { border-color: oklch(0.40 0.1 85 / 30%); }
+
+.admin-dark .bg-red-100 { background-color: oklch(0.30 0.1 25 / 30%); }
+.admin-dark .text-red-800 { color: oklch(0.75 0.15 25); }
+.admin-dark .border-red-200 { border-color: oklch(0.40 0.1 25 / 30%); }
+
+.admin-dark .bg-blue-100 { background-color: oklch(0.30 0.1 250 / 30%); }
+.admin-dark .text-blue-800 { color: oklch(0.75 0.15 250); }
+.admin-dark .border-blue-200 { border-color: oklch(0.40 0.1 250 / 30%); }
+
+.admin-dark .bg-purple-100 { background-color: oklch(0.30 0.1 195 / 30%); }
+.admin-dark .text-purple-800 { color: oklch(0.75 0.15 195); }
+.admin-dark .border-purple-200 { border-color: oklch(0.40 0.1 195 / 30%); }
+
+.admin-dark .bg-cyan-100 { background-color: oklch(0.30 0.1 195 / 30%); }
+.admin-dark .text-cyan-800 { color: oklch(0.75 0.15 195); }
+.admin-dark .border-cyan-200 { border-color: oklch(0.40 0.1 195 / 30%); }
+
+/* Shadow overrides */
+.admin-dark .shadow-sm { box-shadow: 0 1px 4px oklch(0 0 0 / 30%); }
+.admin-dark .hover\:shadow-md:hover { box-shadow: 0 4px 12px oklch(0 0 0 / 40%); }
+
+/* Dialog / Popover override */
+.admin-dark [data-radix-popper-content-wrapper] { --popover: oklch(0.18 0.015 175); }
+
+/* Table row borders */
+.admin-dark tr { border-color: oklch(1 0 0 / 6%); }
+
+/* Input focus */
+.admin-dark input:focus, .admin-dark textarea:focus, .admin-dark select:focus {
+  border-color: oklch(0.65 0.17 170);
+  box-shadow: 0 0 0 2px oklch(0.65 0.17 170 / 15%);
+}
+
+/* Button primary override */
+.admin-dark .bg-blue-600 {
+  background: linear-gradient(135deg, oklch(0.55 0.17 160), oklch(0.50 0.17 175));
+  box-shadow: 0 2px 8px oklch(0.5 0.17 170 / 30%);
+}
+.admin-dark .hover\:bg-blue-700:hover {
+  background: linear-gradient(135deg, oklch(0.50 0.17 160), oklch(0.45 0.17 175));
+}
+
+/* Card hover effect */
+.admin-dark .hover\:shadow-md:hover {
+  box-shadow: 0 4px 24px oklch(0 0 0 / 30%), 0 0 0 1px oklch(1 0 0 / 6%);
+}
+
+/* Admin page header animation */
+.admin-dark h1 {
+  animation: admin-fade-in 0.4s ease-out;
+}
+
+/* Admin table rows stagger animation */
+.admin-dark tbody tr {
+  animation: admin-fade-in 0.3s ease-out both;
+}
+.admin-dark tbody tr:nth-child(1) { animation-delay: 0.03s; }
+.admin-dark tbody tr:nth-child(2) { animation-delay: 0.06s; }
+.admin-dark tbody tr:nth-child(3) { animation-delay: 0.09s; }
+.admin-dark tbody tr:nth-child(4) { animation-delay: 0.12s; }
+.admin-dark tbody tr:nth-child(5) { animation-delay: 0.15s; }
+.admin-dark tbody tr:nth-child(6) { animation-delay: 0.18s; }
+.admin-dark tbody tr:nth-child(7) { animation-delay: 0.21s; }
+.admin-dark tbody tr:nth-child(8) { animation-delay: 0.24s; }
+.admin-dark tbody tr:nth-child(9) { animation-delay: 0.27s; }
+.admin-dark tbody tr:nth-child(10) { animation-delay: 0.30s; }
+
+/* Admin cards fade in */
+.admin-dark [class*="CardContent"],
+.admin-dark [class*="CardHeader"] {
+  animation: admin-fade-in 0.4s ease-out both;
+  animation-delay: 0.1s;
+}
+
+/* Scrollbar styling for admin */
+.admin-dark ::-webkit-scrollbar { width: 8px; height: 8px; }
+.admin-dark ::-webkit-scrollbar-track { background: oklch(0.13 0.015 175); }
+.admin-dark ::-webkit-scrollbar-thumb {
+  background: oklch(0.30 0.02 175);
+  border-radius: 4px;
+}
+.admin-dark ::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.40 0.02 175);
+}
+
+/* ===== Light-mode dashboard overrides ===== */
+/* The dashboard page uses hardcoded white/dark alpha classes. Override them for light mode. */
+.admin-light .text-white { color: oklch(0.12 0 0); }
+.admin-light .text-white\/90 { color: oklch(0.15 0 0); }
+.admin-light .text-white\/80 { color: oklch(0.2 0 0); }
+.admin-light .text-white\/70 { color: oklch(0.3 0 0); }
+.admin-light .text-white\/60 { color: oklch(0.35 0 0); }
+.admin-light .text-white\/50 { color: oklch(0.45 0 0); }
+.admin-light .text-white\/40 { color: oklch(0.5 0 0); }
+.admin-light .text-white\/35 { color: oklch(0.55 0 0); }
+.admin-light .text-white\/30 { color: oklch(0.6 0 0); }
+.admin-light .text-white\/25 { color: oklch(0.65 0 0); }
+.admin-light .text-white\/20 { color: oklch(0.7 0 0); }
+
+/* Dashboard card backgrounds in light mode */
+.admin-light .bg-white\/\[0\.04\],
+.admin-light .bg-white\/\[0\.03\],
+.admin-light .bg-white\/\[0\.02\] { background-color: oklch(1 0 0); }
+.admin-light .bg-white\/\[0\.06\] { background-color: oklch(0.97 0.005 175); }
+.admin-light .bg-white\/\[0\.08\] { background-color: oklch(0.95 0.005 175); }
+.admin-light .bg-white\/\[0\.12\] { background-color: oklch(0.94 0.005 175); }
+.admin-light .hover\:bg-white\/\[0\.06\]:hover { background-color: oklch(0.96 0.005 175); }
+.admin-light .hover\:bg-white\/\[0\.04\]:hover { background-color: oklch(0.97 0.005 175); }
+.admin-light .hover\:bg-white\/\[0\.1\]:hover { background-color: oklch(0.95 0.005 175); }
+.admin-light .hover\:bg-white\/\[0\.12\]:hover { background-color: oklch(0.94 0.005 175); }
+
+/* Dashboard border overrides for light mode */
+.admin-light .border-white\/\[0\.06\],
+.admin-light .border-white\/\[0\.08\] { border-color: oklch(0 0 0 / 8%); }
+.admin-light .border-white\/\[0\.1\] { border-color: oklch(0 0 0 / 10%); }
+.admin-light .hover\:border-white\/\[0\.1\]:hover { border-color: oklch(0 0 0 / 12%); }
+
+/* Dashboard gradient banner in light mode */
+.admin-light .bg-\[oklch\(0\.15_0\.02_175\)\] { background-color: oklch(0.98 0.005 175 / 70%); }
+
+/* Dashboard skeleton in light mode */
+.admin-light .admin-skeleton { background: oklch(0.93 0.005 175); }
+.admin-light .admin-skeleton::after {
+  background: linear-gradient(90deg, transparent, rgba(0,0,0,0.03), transparent);
+}
+
+/* Dashboard shadow overrides in light mode */
+.admin-light .shadow-lg { box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+.admin-light .hover\:shadow-lg:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+.admin-light .shadow-black\/10 { --tw-shadow-color: rgba(0,0,0,0.06); }
+.admin-light .shadow-black\/30 { --tw-shadow-color: rgba(0,0,0,0.08); }
+
+/* Keep gradient buttons looking good in light mode */
+.admin-light .from-emerald-500.to-cyan-500,
+.admin-light .from-emerald-500.to-cyan-600 {
+  color: white !important;
+}

@@ -37,11 +37,11 @@ export default async function AdminInquiriesPage() {
   };
 
   return (
-    <div>
-      <div className="flex items-center justify-between mb-6">
+    <div className="space-y-6 animate-admin-fade-in">
+      <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
-            <div className="p-2 rounded-lg bg-orange-50">
+            <div className="p-2.5 rounded-xl bg-orange-50 shadow-lg shadow-orange-500/10">
               <MessageSquare className="w-6 h-6 text-orange-600" />
             </div>
             {t("title")}
@@ -50,7 +50,7 @@ export default async function AdminInquiriesPage() {
         </div>
       </div>
 
-      <Card className="border-gray-200 shadow-sm bg-white">
+      <Card className="border-gray-200 shadow-sm bg-white rounded-2xl overflow-hidden">
         <CardContent className="p-0">
           <Table>
             <TableHeader>
